@@ -1,0 +1,26 @@
+const base = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' };
+const I = (paths) => (props) => <svg {...base} {...props} aria-hidden="true">{paths}</svg>;
+
+export const HomeIcon = I(<><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /></>);
+export const LibraryIcon = I(<><path d="M4 4h4v16H4z" /><path d="M10 4h4v16h-4z" /><path d="m16 5 3.5-1 2.5 15.5-3.5 1z" /></>);
+export const ChartIcon = I(<><path d="M3 3v18h18" /><path d="M7 15v3M12 10v8M17 6v12" /></>);
+export const CalendarIcon = I(<><rect x="3" y="4.5" width="18" height="16.5" rx="2" /><path d="M3 9.5h18M8 3v3M16 3v3" /></>);
+export const SettingsIcon = I(<><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></>);
+export const PlusIcon = I(<path d="M12 5v14M5 12h14" />);
+export const SearchIcon = I(<><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>);
+export const EditIcon = I(<><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6" /><path d="M17.5 2.5a2.1 2.1 0 0 1 3 3L12 14l-4 1 1-4z" /></>);
+export const TrashIcon = I(<><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" /></>);
+export const CloseIcon = I(<path d="M6 6l12 12M18 6 6 18" />);
+export const MenuIcon = I(<path d="M4 7h16M4 12h16M4 17h16" />);
+export const ChevronLeft = I(<path d="m15 18-6-6 6-6" />);
+export const ChevronRight = I(<path d="m9 18 6-6-6-6" />);
+export const CheckIcon = I(<path d="M5 12.5 10 17 19 7" />);
+export const BookIcon = I(<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" /><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" /></>);
+export const TargetIcon = I(<><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>);
+export const TrophyIcon = I(<><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z" /><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" /></>);
+export const QuoteIcon = I(<><path d="M7 7h4v4c0 3-2 5-4 6" /><path d="M14 7h4v4c0 3-2 5-4 6" /></>);
+export const DownloadIcon = I(<><path d="M12 3v12M7 10l5 5 5-5" /><path d="M4 21h16" /></>);
+export const UploadIcon = I(<><path d="M12 21V9M7 14l5-5 5 5" /><path d="M4 3h16" /></>);
+export const BackIcon = I(<path d="M19 12H5M11 18l-6-6 6-6" />);
+export const GridIcon = I(<><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>);
+export const BoardIcon = I(<><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M8 8v7m4-7v4m4-4v9" /></>);

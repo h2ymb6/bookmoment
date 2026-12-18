@@ -1,0 +1,85 @@
+.detail-cover .cover { view-transition-name: opening-book; }
+::view-transition-group(opening-book) {
+  z-index: 2;
+  animation-duration: .68s;
+  animation-timing-function: cubic-bezier(.2,.76,.24,1);
+}
+::view-transition-image-pair(opening-book) { animation: jacket-lift .68s ease-in-out; overflow: visible; }
+::view-transition-old(opening-book), ::view-transition-new(opening-book) { height: 100%; width: 100%; }
+@keyframes jacket-lift {
+  43% { transform: perspective(800px) translateY(-14px) rotateY(-20deg) rotateZ(-3deg) scale(1.15); filter: drop-shadow(14px 23px 15px #181e183d); }
+}
+html:active-view-transition .page-anim { animation: none; }
+@media (max-width: 744px) { .detail-cover .cover { width: 160px; } }
+.page-slider {
+  position: relative; display: block; cursor: ew-resize; user-select: none;
+  padding: 15px 17px 10px; background: linear-gradient(130deg, #f7f5ed, #eef3ee);
+  border-radius: 14px; color: #506456; font-size: 12px;
+}
+.page-slider:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.page-slider input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; cursor: ew-resize; opacity: 0; touch-action: pan-y; }
+.paper-book {
+  display: flex; width: 174px; height: 87px; margin: 0 auto 18px; position: relative; perspective: 460px;
+  color: #234837; font-family: 'AppleMyungjo', serif; filter: drop-shadow(0 6px 5px #483e272d);
+}
+.paper-half,.turning-sheet {
+  display: flex; align-items: center; justify-content: center; width: 50%; height: 100%;
+  background: linear-gradient(90deg,#d1c8b4,#faf7ea 14%,#fffdf4);
+  border-radius: 0 10px 4px 0; transform-origin: left; transform: skewY(-4deg);
+  box-shadow: 0 2px #d2c7ac,0 4px #fff8dd,0 5px #c2b599,2px 7px #265340;
+}
+.paper-half { position: relative; gap: 3px; }
+.paper-left { background: linear-gradient(90deg,#fffdf4,#faf7ea 85%,#c8bea7); transform: skewY(4deg); transform-origin: right; border-radius: 10px 0 0 4px; box-shadow: 0 2px #d2c7ac,0 4px #fff8dd,0 5px #c2b599,-2px 7px #265340; }
+.paper-left i { position: absolute; top: 0; left: 15px; width: 10px; height: 21px; background: #c3643e; clip-path: polygon(0 0,100% 0,100% 100%,50% 74%,0 100%); }
+.paper-half::after { content: ''; position: absolute; bottom: 10px; width: 60%; height: 10px; background: repeating-linear-gradient(#dfd6c1 0 1px,transparent 1px 4px); }
+.paper-right b { font: bold 23px Georgia, serif; }
+.turning-sheet { position: absolute; left: 50%; box-shadow: 0 2px 6px #3c352126; transform: rotateY(-90deg); }
+.page-rail { display: block; position: relative; height: 5px; background: linear-gradient(to right, #28694a var(--amount), #d9dfd4 var(--amount)); border-radius: 6px; margin-bottom: 9px; }
+.page-rail i { position: absolute; left: var(--amount); top: 50%; transform: translate(-50%,-50%); width: 17px; height: 17px; background: #fff; border: 4px solid #266347; border-radius: 50%; box-shadow: 0 2px 4px #22382635; }
+.modal:has(.page-slider) { max-height: calc(100dvh - 16px); }
+.modal:has(.page-slider) .form { gap: 12px; }
+.modal:has(.page-slider) .modal-body { padding: 16px 22px; }
+
+.badge-case { padding: 18px 24px; border-color: #e2e7e2; }
+.badge-case h2 { font-size: 18px; }
+.badge-case .row-between span { color: var(--primary); font-size: 14px; font-weight: 600; }
+.badge-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.badge-group { border: 1px solid var(--hairline-soft); border-radius: 16px; padding: 14px 10px 16px; background: linear-gradient(180deg, var(--g-tint, #faf7ef), transparent 70%); }
+.bg-habit { --g-tint: #fdf1ea; } .bg-volume { --g-tint: #ecf6f1; } .bg-note { --g-tint: #eff1fb; }
+.badge-group-label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; padding-left: 6px; }
+.badge-case ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.badge-case li { display: grid; gap: 3px; justify-items: center; align-content: start; text-align: center; font-size: 14px; }
+.badge-case li strong { font-size: 13.5px; word-break: keep-all; }
+.badge-case li small { color: var(--muted); font-size: 12px; }
+.badge-case li .badge-desc { font-size: 11px; line-height: 1.35; word-break: keep-all; min-height: 2.7em; }
+.badge-case li .badge-done { color: var(--primary); font-weight: 600; }
+.badge-bar { width: 70%; height: 4px; border-radius: 99px; background: #e9e7e0; overflow: hidden; margin-top: 2px; }
+.badge-bar i { display: block; height: 100%; background: #b9b39f; border-radius: inherit; }
+.badge-case li.on .medal { animation: medalShine 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .4s); }
+@keyframes medalShine { 0%, 80%, 100% { filter: drop-shadow(0 4px 4px #4f391d22); } 88% { filter: drop-shadow(0 4px 4px #4f391d22) brightness(1.18); } }
+.medal {
+  --rim: #ebd6a5;
+  display: grid; place-items: center; width: 62px; aspect-ratio: 72/76;
+  color: #a16624; filter: grayscale(1); opacity: .46;
+  transition: transform .4s cubic-bezier(.2,1.8,.35,1);
+}
+.medal-habit { color: #bf5736; --rim: #ffcc84; }
+.medal-volume { color: #1c6858; --rim: #85c8a9; }
+.medal-note { color: #4a56a0; --rim: #b8c1ee; }
+.medal.earned { filter: drop-shadow(0 4px 4px #4f391d22); opacity: 1; }
+.medal svg { grid-area: 1 / 1; width: 100%; }
+.badge-case li:hover .medal { transform: translateY(-6px) rotate(-8deg) scale(1.14); }
+.badge-popup { position: fixed; z-index: 240; top: 20px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 20px); padding: 14px 16px; display: flex; align-items: center; gap: 14px; border-radius: 19px; background: #123f35; color: #fff8e9; box-shadow: 0 10px 50px #152a2545; animation: badge-arrive .6s cubic-bezier(.18,1.5,.38,1); }
+.badge-popup .medal { width: 48px; margin-right: -7px; }
+.badge-popup > div:first-child { display: flex; }
+.badge-popup small { color: #ffdc96; }
+.badge-popup strong { display: block; font-size: 17px; }
+.badge-popup .icon-btn { color: inherit; }
+.badge-popup .icon-btn:hover { background: #fff2; }
+@keyframes badge-arrive { from { transform: translate(-50%,-150%) scale(.7); opacity: 0; } }
+@media (max-width: 480px) {
+  .badge-case { padding: 16px 12px; }
+  .badge-groups { grid-template-columns: 1fr; }
+  .badge-case li { font-size: 13px; }
+  .badge-popup .medal { width: 38px; }
+}

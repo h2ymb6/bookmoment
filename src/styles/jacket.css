@@ -1,0 +1,103 @@
+.cover {
+  display: block;
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  border-radius: 2px 5px 5px 2px;
+  text-align: center;
+  background: var(--paper);
+  color: var(--print);
+  font-family: 'Iowan Old Style', 'AppleMyungjo', 'Nanum Myeongjo', 'Batang', serif;
+  box-shadow: 0 5px 10px -4px #2c211943;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg,#0002, #fff2 1.5%, #0001 3.5%, #0003 4%, #fff3 5%, transparent 7%, transparent 95%, #fff2 99%, #0002),
+    linear-gradient(130deg, #fff1, transparent 45%, #0001),
+    repeating-linear-gradient(90deg, #ffffff08 0 1px, #00000006 1px 2px);
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.jacket-print { position: absolute; bottom: -1px; left: 0; width: 100%; }
+.cover-title, .cover-author {
+  position: relative;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-inline: auto;
+  width: 82%;
+  padding-left: 3%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.cover-title {
+  margin-top: 13%;
+  -webkit-line-clamp: 3;
+  font-size: 11.5cqw;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.35;
+}
+.cover-author { margin-top: 6%; -webkit-line-clamp: 1; font-size: 5.6cqw; letter-spacing: .14em; }
+.cover-compact { width: 52px; flex-shrink: 0; }
+.cover-compact .cover-title { margin-top: 17%; }
+.book-card .cover { width: 100%; }
+.hardcover {
+  display: block;
+  position: relative;
+  width: 100em;
+  height: 150em;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.hardcover > span {
+  position: absolute;
+  display: block;
+  background-color: var(--paper);
+  backface-visibility: hidden;
+}
+.binding-front, .binding-back { inset: 0; border-radius: 1em 2em 2em 1em; }
+.binding-front { transform: translateZ(calc(var(--depth) / 2)); }
+.binding-front .cover { width: 100%; height: 100%; box-shadow: none; border-radius: inherit; }
+.binding-back { transform: rotateY(180deg) translateZ(calc(var(--depth) / 2)); }
+.hardcover .binding-spine {
+  left: 0;
+  height: 100%;
+  width: var(--depth);
+  transform: translateX(-50%) rotateY(-90deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--print);
+  padding: 10em 0 8em;
+  border-radius: 1em;
+  background-image: linear-gradient(90deg,#0006, #0002 22%, #fff1 48%, #0002 85%, #0004);
+}
+.binding-spine b {
+  font: 600 5.8em/1.1 'AppleMyungjo', serif;
+  letter-spacing: .12em;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 85%;
+}
+.binding-spine i { font-size: 5em; font-style: normal; }
+.hardcover .leaves {
+  background: repeating-linear-gradient(var(--grain, 90deg),#eee5d5 0 1px,#d6c9b3 1px 2px,#fffbed 2px 3px);
+  box-shadow: inset 0 0 2em #49322166;
+  border: 1em solid var(--paper);
+}
+.leaves-edge { height: 100%; width: var(--depth); right: 0; transform: translateX(50%) rotateY(90deg); }
+.leaves-top, .leaves-bottom { width: 100%; height: var(--depth); --grain: 0deg; }
+.leaves-top { top: 0; transform: translateY(-50%) rotateX(90deg); }
+.leaves-bottom { bottom: 0; transform: translateY(50%) rotateX(-90deg); }
+
+/* 직접 올린 표지 사진 */
+.cover-photo { background: #ddd; }
+.cover-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
